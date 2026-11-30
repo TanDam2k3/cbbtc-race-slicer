@@ -110,12 +110,14 @@ def load_plan():
 
 def main():
     plan = None
-    # Race settings, picked on 45 days of 1-minute BTC history (lab/bt3.py): against a field of 416 trend
-    # riders, holding with a sliced entry, a 3% trailing stop and a sliced exit beat every one of them on
-    # about a quarter of the 24h windows, twice as often as a one-shot buy and hold. The EMA exit is off
-    # (band 1.0); after a stop it comes back on a 1% bounce with the fast EMA over the slow.
-    rider = TrendRider(fast=45, slow=180, band=1.0, stop=0.03, start_long=1, reentry=0.01)
-    walker = Walker(buy_slice=100_000_000, sell_slice=250_000_000, max_slip=100, unwind=12)
+    # Race settings, picked on 45 days of 1-minute BTC history: against a field of 416 trend riders,
+    # holding with a sliced entry and a sliced exit beat every one of them on about a quarter of the 24h
+    # windows, twice as often as a one-shot buy and hold, and the slicing alone was worth about 3 USDC a
+    # day over the one-shot. Every stop tried (2%, 3%, 5%) cost more in whipsaws than it saved, so both
+    # exits are off (stop 1.0, band 1.0): the bot buys in 50 USDC slices from the first bar, holds, and
+    # sells in even slices over the last 20 bars.
+    rider = TrendRider(fast=45, slow=180, band=1.0, stop=1.0, start_long=1, reentry=0.01)
+    walker = Walker(buy_slice=50_000_000, sell_slice=250_000_000, max_slip=100, unwind=20)
     next_id = 0
     out = sys.stdout
     for raw in sys.stdin:

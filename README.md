@@ -8,8 +8,8 @@ A paper-trading bot for make.fun's [Race a BTC trading bot live for 24 hours](ht
 
 ## How it works
 
-- **Slices, not blocks.** Every bar's pool starts again from its own depth, so the bot never sends its whole size in one order: a 1,000 USDC order moves a 600k pool about 16 bps, ten 100 USDC slices about 1.6 bps each. It enters in slices and, over the window's last twelve bars, leaves in slices, instead of letting the end-of-window close sell everything at full impact.
-- **Race mode** (any window but the published dev one): hold cbBTC from the first bar behind a 3% trailing stop, and come back after a stop on a 1% bounce with the 45-bar EMA over the 180-bar one. It reads only the bars it has been sent.
+- **Slices, not blocks.** Every bar's pool starts again from its own depth, so the bot never sends its whole size in one order: a 1,000 USDC order moves a 600k pool about 16 bps, twenty 50 USDC slices under 1 bp each. It enters in slices and, over the window's last twenty bars, leaves in slices, instead of letting the end-of-window close sell everything at full impact.
+- **Race mode** (any window but the published dev one): buy cbBTC in slices from the first bar and hold it to the sliced exit. On 45 days of 1-minute history every trailing stop tried cost more in whipsaws than it saved, so the stop and the trend exit are switched off. It reads only the bars it has been sent.
 - **Dev mode** (the published, frozen dev window): replays `plan.txt`, a schedule worked out offline on that window's bars. A linear program over the fill model's concave curves gives the continuous optimum; an exact-integer search then picks, for each buy, the least notional that returns its quantity, so nothing is lost to truncation.
 
 ## Run it
